@@ -1,6 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const htmlEl = document.documentElement;
   const themeToggle = document.getElementById("themeToggle");
+  const soundToggle = document.getElementById("soundToggle");
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
 
@@ -20,6 +21,25 @@ document.addEventListener("DOMContentLoaded", () => {
     themeToggle.addEventListener("click", () => {
       const current = htmlEl.getAttribute("data-theme");
       applyTheme(current === "dark" ? "light" : "dark");
+      if (window.RPSSound) RPSSound.playClick();
+    });
+  }
+
+  // Sound mute/unmute toggle
+  function syncSoundButton() {
+    if (!soundToggle || !window.RPSSound) return;
+    soundToggle.textContent = RPSSound.isMuted() ? "🔇" : "🔊";
+  }
+
+  syncSoundButton();
+
+  if (soundToggle) {
+    soundToggle.addEventListener("click", () => {
+      if (!window.RPSSound) return;
+      const nextMuted = !RPSSound.isMuted();
+      RPSSound.setMuted(nextMuted);
+      syncSoundButton();
+      if (!nextMuted) RPSSound.playClick();
     });
   }
 

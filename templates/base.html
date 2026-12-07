@@ -24,10 +24,20 @@
         </nav>
         <div class="nav-actions">
           <button
+            id="soundToggle"
+            class="btn-icon"
+            type="button"
+            aria-label="Toggle sound"
+            title="Toggle sound"
+          >
+            🔊
+          </button>
+          <button
             id="themeToggle"
             class="btn-icon"
             type="button"
             aria-label="Toggle theme"
+            title="Toggle theme"
           >
             ☀️
           </button>
@@ -51,6 +61,8 @@
 
     <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
     <script src="{{ url_for('static', filename='js/storage.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/sound.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/effects.js') }}"></script>
     {% block scripts %}{% endblock %}
   </body>
 </html>

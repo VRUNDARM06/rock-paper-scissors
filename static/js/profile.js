@@ -1,11 +1,24 @@
 document.addEventListener("DOMContentLoaded", () => {
   const nameInput = document.getElementById("profileNameInput");
+  const avatarDisplay = document.getElementById("currentAvatarDisplay");
+  const avatarButtons = document.querySelectorAll(".avatar-option");
   const saveBtn = document.getElementById("saveProfileBtn");
   const clearBtn = document.getElementById("clearDataBtn");
   const statusEl = document.getElementById("profileStatus");
 
+  let selectedAvatar = RPSStorage.getAvatar();
+
+  function highlightAvatar(avatar) {
+    selectedAvatar = avatar;
+    avatarDisplay.textContent = avatar;
+    avatarButtons.forEach((btn) => {
+      btn.classList.toggle("selected", btn.dataset.avatar === avatar);
+    });
+  }
+
   function renderProfile() {
     nameInput.value = RPSStorage.getPlayerName();
+    highlightAvatar(RPSStorage.getAvatar());
     const stats = RPSStorage.getStats();
 
     document.getElementById("statMatches").textContent = stats.matches;
@@ -17,17 +30,27 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("statBestStreak").textContent = stats.bestStreak;
   }
 
+  avatarButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      highlightAvatar(btn.dataset.avatar);
+      if (window.RPSSound) RPSSound.playClick();
+    });
+  });
+
   saveBtn.addEventListener("click", () => {
-    const saved = RPSStorage.setPlayerName(nameInput.value);
-    statusEl.textContent = saved
-      ? `Saved! Your display name is now "${saved}".`
-      : "Display name cleared (defaulting to 'You').";
+    const savedName = RPSStorage.setPlayerName(nameInput.value);
+    const savedAvatar = RPSStorage.setAvatar(selectedAvatar);
+    if (window.RPSSound) RPSSound.playClick();
+
+    statusEl.textContent = savedName
+      ? `Saved! ${savedAvatar} ${savedName}`
+      : `Saved avatar ${savedAvatar} (display name cleared).`;
   });
 
   clearBtn.addEventListener("click", () => {
     if (
       !confirm(
-        "Clear your saved player name, statistics, and local match history?",
+        "Clear your saved avatar, name, statistics, and local match history?",
       )
     ) {
       return;

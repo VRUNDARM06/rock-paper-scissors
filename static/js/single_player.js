@@ -15,8 +15,11 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const savedName = window.RPSStorage ? RPSStorage.getPlayerName() : "";
+  const savedAvatar = window.RPSStorage ? RPSStorage.getAvatar() : "🎮";
+  const displayName = savedName || "You";
+
   if (playerNameLabel) {
-    playerNameLabel.textContent = savedName || "You";
+    playerNameLabel.textContent = `${savedAvatar} ${displayName}`;
   }
 
   function setButtonsDisabled(disabled) {
@@ -38,18 +41,30 @@ document.addEventListener("DOMContentLoaded", () => {
       setButtonsDisabled(true);
 
       let finalMessage = "";
+      let animType = "draw";
       if (match.winner === "player") {
-        finalMessage = `🏆 ${playerNameLabel.textContent} won the match ${match.player_score}–${match.opponent_score}!`;
+        finalMessage = `🏆 ${displayName} won the match ${match.player_score}–${match.opponent_score}!`;
+        animType = "win";
       } else if (match.winner === "opponent") {
         finalMessage = `🤖 AI won the match ${match.opponent_score}–${match.player_score}!`;
+        animType = "loss";
       } else {
         finalMessage = `🤝 Match ended in a ${match.player_score}–${match.opponent_score} draw!`;
+        animType = "draw";
       }
 
       if (lastRound) {
         const pMove = MOVE_LABELS[lastRound.player_move];
         const aiMove = MOVE_LABELS[lastRound.opponent_move];
         statusEl.textContent = `Last round: You chose ${pMove}, AI chose ${aiMove}. ${finalMessage}`;
+        if (window.RPSEffects) {
+          RPSEffects.animateOutcome(
+            statusEl,
+            animType,
+            true,
+            match.winner === "player",
+          );
+        }
       } else {
         statusEl.textContent = finalMessage;
       }
@@ -66,10 +81,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (lastRound.outcome === "player") {
         statusEl.textContent = `✅ You win the round! ${pMove} beats ${aiMove}.`;
+        if (window.RPSEffects) RPSEffects.animateOutcome(statusEl, "win");
       } else if (lastRound.outcome === "opponent") {
         statusEl.textContent = `❌ AI wins the round! ${aiMove} beats ${pMove}.`;
+        if (window.RPSEffects) RPSEffects.animateOutcome(statusEl, "loss");
       } else {
         statusEl.textContent = `⚖️ Draw! Both chose ${pMove}. Draws don't count — play Round ${currentRound} again.`;
+        if (window.RPSEffects) RPSEffects.animateOutcome(statusEl, "draw");
       }
     }
   }
@@ -81,8 +99,10 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   async function startNewMatch() {
+    if (window.RPSSound) RPSSound.playClick();
     const res = await fetch("/api/single-player/start", { method: "POST" });
     const data = await res.json();
+    statusEl.classList.remove("anim-win", "anim-loss", "anim-draw");
     renderMatch(data.match);
     statusEl.textContent =
       "New match started! Choose Rock, Paper, or Scissors.";
@@ -90,8 +110,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   async function playMove(move) {
     setButtonsDisabled(true);
+    if (window.RPSSound) RPSSound.playClick();
+
     try {
-      const res = await fetch("/api/single-player/play", {
+      const countdownPromise = window.RPSEffects
+        ? RPSEffects.runCountdown(statusEl)
+        : Promise.resolve();
+
+      const fetchPromise = fetch("/api/single-player/play", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -99,7 +125,10 @@ document.addEventListener("DOMContentLoaded", () => {
           difficulty: difficultySelect.value,
         }),
       });
+
+      const [, res] = await Promise.all([countdownPromise, fetchPromise]);
       const data = await res.json();
+
       if (!res.ok) {
         statusEl.textContent = data.error || "Something went wrong.";
         return;

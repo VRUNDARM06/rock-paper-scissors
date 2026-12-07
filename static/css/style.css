@@ -598,3 +598,133 @@ body {
   color: var(--muted);
   margin-bottom: 0.5rem;
 }
+/* Profile Avatars */
+.avatar-preview-box {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.avatar-large {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  font-size: 2.6rem;
+  background-color: var(--bg);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+}
+
+.avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.6rem;
+}
+
+.avatar-option {
+  background-color: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  font-size: 1.6rem;
+  padding: 0.55rem;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    border-color 0.12s ease;
+}
+
+.avatar-option:hover {
+  transform: scale(1.06);
+  border-color: var(--accent);
+}
+
+.avatar-option.selected {
+  border-color: var(--accent);
+  background-color: var(--surface-hover);
+}
+
+/* Countdown & Outcome Animations */
+@keyframes countdownPop {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.4;
+  }
+  60% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes winGlow {
+  0% {
+    transform: scale(0.96);
+    border-color: var(--success);
+    box-shadow: 0 0 0 rgba(34, 197, 94, 0);
+  }
+  50% {
+    transform: scale(1.02);
+    border-color: var(--success);
+    box-shadow: 0 0 18px rgba(34, 197, 94, 0.35);
+  }
+  100% {
+    transform: scale(1);
+    border-color: var(--success);
+    box-shadow: 0 0 0 rgba(34, 197, 94, 0);
+  }
+}
+
+@keyframes lossShake {
+  0%,
+  100% {
+    transform: translateX(0);
+    border-color: var(--danger);
+  }
+  20%,
+  60% {
+    transform: translateX(-6px);
+    border-color: var(--danger);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+    border-color: var(--danger);
+  }
+}
+
+@keyframes drawPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    border-color: var(--warning);
+  }
+  50% {
+    transform: scale(1.015);
+    border-color: var(--warning);
+  }
+}
+
+.countdown-pop {
+  animation: countdownPop 0.24s ease-out;
+  font-size: 1.25rem;
+  color: var(--accent);
+}
+
+.anim-win {
+  animation: winGlow 0.55s ease-out;
+  border-color: var(--success) !important;
+}
+
+.anim-loss {
+  animation: lossShake 0.42s ease-in-out;
+  border-color: var(--danger) !important;
+}
+
+.anim-draw {
+  animation: drawPulse 0.45s ease-in-out;
+  border-color: var(--warning) !important;
+}

@@ -2,10 +2,32 @@
 endblock %} {% block content %}
 <section class="page-header">
   <h1>👤 Player Profile</h1>
-  <p>Customize your display name and track your saved statistics.</p>
+  <p>
+    Choose your avatar, customize your display name, and track your statistics.
+  </p>
 </section>
 
 <section class="panel">
+  <div class="avatar-preview-box">
+    <span id="currentAvatarDisplay" class="avatar-large">🎮</span>
+  </div>
+
+  <div class="form-row">
+    <label>Select Avatar</label>
+    <div class="avatar-grid" id="avatarPicker">
+      <button type="button" class="avatar-option" data-avatar="🎮">🎮</button>
+      <button type="button" class="avatar-option" data-avatar="🦊">🦊</button>
+      <button type="button" class="avatar-option" data-avatar="🐺">🐺</button>
+      <button type="button" class="avatar-option" data-avatar="🐉">🐉</button>
+      <button type="button" class="avatar-option" data-avatar="🤖">🤖</button>
+      <button type="button" class="avatar-option" data-avatar="👾">👾</button>
+      <button type="button" class="avatar-option" data-avatar="⚡">⚡</button>
+      <button type="button" class="avatar-option" data-avatar="🔥">🔥</button>
+      <button type="button" class="avatar-option" data-avatar="👑">👑</button>
+      <button type="button" class="avatar-option" data-avatar="🎯">🎯</button>
+    </div>
+  </div>
+
   <div class="form-row">
     <label for="profileNameInput">Display Name</label>
     <input
@@ -17,13 +39,13 @@ endblock %} {% block content %}
     />
   </div>
   <div class="btn-row">
-    <button id="saveProfileBtn" class="btn" type="button">Save Name</button>
+    <button id="saveProfileBtn" class="btn" type="button">Save Profile</button>
     <button id="clearDataBtn" class="btn btn-danger" type="button">
       Clear Local Data
     </button>
   </div>
   <div class="status-box" id="profileStatus">
-    Your name and stats are saved in this browser.
+    Your avatar, name, and stats are saved in this browser.
   </div>
 
   <div class="stats-grid">
