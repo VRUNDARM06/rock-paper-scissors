@@ -1,5 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   const moveButtons = document.querySelectorAll(".move-btn");
+  const playerNameLabel = document.getElementById("playerNameLabel");
   const playerScoreEl = document.getElementById("playerScore");
   const aiScoreEl = document.getElementById("aiScore");
   const roundDisplayEl = document.getElementById("roundDisplay");
@@ -13,10 +14,19 @@ document.addEventListener("DOMContentLoaded", () => {
     scissors: "✂️ Scissors",
   };
 
+  const savedName = window.RPSStorage ? RPSStorage.getPlayerName() : "";
+  if (playerNameLabel) {
+    playerNameLabel.textContent = savedName || "You";
+  }
+
   function setButtonsDisabled(disabled) {
     moveButtons.forEach((btn) => {
       btn.disabled = disabled;
     });
+  }
+
+  function capitalize(word) {
+    return word ? word.charAt(0).toUpperCase() + word.slice(1) : "";
   }
 
   function renderMatch(match, lastRound = null) {
@@ -29,7 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       let finalMessage = "";
       if (match.winner === "player") {
-        finalMessage = `🏆 You won the match ${match.player_score}–${match.opponent_score}!`;
+        finalMessage = `🏆 ${playerNameLabel.textContent} won the match ${match.player_score}–${match.opponent_score}!`;
       } else if (match.winner === "opponent") {
         finalMessage = `🤖 AI won the match ${match.opponent_score}–${match.player_score}!`;
       } else {
@@ -94,6 +104,24 @@ document.addEventListener("DOMContentLoaded", () => {
         statusEl.textContent = data.error || "Something went wrong.";
         return;
       }
+
+      if (data.match.is_finished && window.RPSStorage) {
+        const result =
+          data.match.winner === "player"
+            ? "win"
+            : data.match.winner === "opponent"
+              ? "loss"
+              : "draw";
+
+        RPSStorage.recordMatch({
+          mode: "Single Player",
+          opponent: `AI (${capitalize(difficultySelect.value)})`,
+          playerScore: data.match.player_score,
+          opponentScore: data.match.opponent_score,
+          result,
+        });
+      }
+
       renderMatch(data.match, data);
     } catch (err) {
       statusEl.textContent = "Network error. Make sure Flask is running.";

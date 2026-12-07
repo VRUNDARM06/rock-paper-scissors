@@ -2,7 +2,7 @@
 endblock %} {% block content %}
 <section class="page-header">
   <h1>👤 Player Profile</h1>
-  <p>Customize your display name and check your local statistics.</p>
+  <p>Customize your display name and track your saved statistics.</p>
 </section>
 
 <section class="panel">
@@ -12,6 +12,7 @@ endblock %} {% block content %}
       id="profileNameInput"
       class="input"
       type="text"
+      maxlength="24"
       placeholder="Enter your name"
     />
   </div>
@@ -22,7 +23,36 @@ endblock %} {% block content %}
     </button>
   </div>
   <div class="status-box" id="profileStatus">
-    Profile & LocalStorage stats will be wired up in Phase 5.
+    Your name and stats are saved in this browser.
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-value" id="statMatches">0</div>
+      <div class="stat-label">Total Matches</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" id="statWins">0</div>
+      <div class="stat-label">Wins</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" id="statLosses">0</div>
+      <div class="stat-label">Losses</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" id="statDraws">0</div>
+      <div class="stat-label">Draws</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" id="statCurrentStreak">0</div>
+      <div class="stat-label">Current Streak</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" id="statBestStreak">0</div>
+      <div class="stat-label">Best Streak</div>
+    </div>
   </div>
 </section>
+{% endblock %} {% block scripts %}
+<script src="{{ url_for('static', filename='js/profile.js') }}"></script>
 {% endblock %}
