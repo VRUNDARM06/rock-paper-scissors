@@ -2,10 +2,25 @@
 Rock-Paper-Scissors{% endblock %} {% block content %}
 <section class="page-header">
   <h1>🌐 Online Multiplayer</h1>
-  <p>Create a private room or enter a 6-character code to play live.</p>
+  <p>
+    Create a private room or join with a 6-character code for real-time 6-round
+    matches.
+  </p>
 </section>
 
-<section class="panel">
+<!-- Lobby View -->
+<section class="panel" id="onlineLobbyPanel">
+  <div class="form-row">
+    <label for="onlinePlayerName">Your Name</label>
+    <input
+      id="onlinePlayerName"
+      class="input"
+      type="text"
+      maxlength="24"
+      placeholder="Enter your name"
+    />
+  </div>
+
   <div class="btn-row">
     <button id="createRoomBtn" class="btn" type="button">
       Create New Room
@@ -24,6 +39,7 @@ Rock-Paper-Scissors{% endblock %} {% block content %}
       type="text"
       maxlength="6"
       placeholder="e.g. A7K9P2"
+      style="text-transform: uppercase"
     />
   </div>
   <div class="btn-row">
@@ -31,8 +47,112 @@ Rock-Paper-Scissors{% endblock %} {% block content %}
       Join Room
     </button>
   </div>
-  <div class="status-box" id="onlineStatus">
-    Supabase Realtime rooms will be wired up in Phases 7 & 8.
+
+  <div class="status-box" id="lobbyStatus">
+    Create a room and share the code, or join a friend's room.
   </div>
 </section>
+
+<!-- Live Match View -->
+<section class="panel hidden" id="onlineGamePanel">
+  <div class="room-header">
+    <div>
+      <span class="room-code-pill">
+        <span id="activeRoomCode">------</span>
+        <button
+          id="copyCodeBtn"
+          class="btn-icon"
+          type="button"
+          title="Copy room code"
+        >
+          📋
+        </button>
+      </span>
+    </div>
+    <div class="presence-row">
+      <span class="presence-item">
+        <span class="dot" id="hostOnlineDot"></span>
+        <span id="hostPresenceName">Host</span>
+      </span>
+      <span class="presence-item">
+        <span class="dot" id="guestOnlineDot"></span>
+        <span id="guestPresenceName">Waiting for guest...</span>
+      </span>
+    </div>
+  </div>
+
+  <div class="scoreboard">
+    <div class="score-box">
+      <div class="score-label" id="onlineHostLabel">Host</div>
+      <div class="score-value" id="onlineHostScore">0</div>
+    </div>
+    <div class="round-badge" id="onlineRoundDisplay">Waiting...</div>
+    <div class="score-box">
+      <div class="score-label" id="onlineGuestLabel">Guest</div>
+      <div class="score-value" id="onlineGuestScore">0</div>
+    </div>
+  </div>
+
+  <div class="lock-status" id="lockStatusText"></div>
+
+  <div class="move-grid">
+    <button
+      class="move-btn online-move-btn"
+      data-move="rock"
+      type="button"
+      disabled
+    >
+      <span class="move-icon">🪨</span>
+      <span>Rock</span>
+    </button>
+    <button
+      class="move-btn online-move-btn"
+      data-move="paper"
+      type="button"
+      disabled
+    >
+      <span class="move-icon">📄</span>
+      <span>Paper</span>
+    </button>
+    <button
+      class="move-btn online-move-btn"
+      data-move="scissors"
+      type="button"
+      disabled
+    >
+      <span class="move-icon">✂️</span>
+      <span>Scissors</span>
+    </button>
+  </div>
+
+  <div id="onlineRevealBox" class="reveal-grid hidden">
+    <div class="reveal-card">
+      <div class="score-label" id="onlineRevealHostName">Host</div>
+      <div class="reveal-move" id="onlineRevealHostIcon">🪨</div>
+      <div id="onlineRevealHostText">Rock</div>
+    </div>
+    <div class="vs-text">VS</div>
+    <div class="reveal-card">
+      <div class="score-label" id="onlineRevealGuestName">Guest</div>
+      <div class="reveal-move" id="onlineRevealGuestIcon">✂️</div>
+      <div id="onlineRevealGuestText">Scissors</div>
+    </div>
+  </div>
+
+  <div class="status-box" id="onlineStatus">
+    Waiting for opponent to join...
+  </div>
+
+  <div class="btn-row">
+    <button id="rematchOnlineBtn" class="btn hidden" type="button">
+      Request Rematch
+    </button>
+    <button id="leaveRoomBtn" class="btn btn-secondary" type="button">
+      Leave Room
+    </button>
+  </div>
+</section>
+{% endblock %} {% block scripts %}
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="{{ url_for('static', filename='js/online_room.js') }}"></script>
 {% endblock %}
