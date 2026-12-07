@@ -1,5 +1,38 @@
 {% extends "base.html" %} {% block title %}Home | Rock-Paper-Scissors{% endblock
 %} {% block content %}
-<h1>Rock-Paper-Scissors</h1>
-<p>Phase 1 structure is connected!</p>
+<section class="hero">
+  <h1>🪨 Rock • 📄 Paper • ✂️ Scissors</h1>
+  <p>
+    Choose your game mode. Every match runs for exactly 6 completed scoring
+    rounds—draws never count.
+  </p>
+</section>
+
+<section class="mode-grid">
+  <article class="card">
+    <div class="card-icon">🤖</div>
+    <h2>Single Player</h2>
+    <p>
+      Challenge an adaptive AI that learns your patterns and counters your
+      habits.
+    </p>
+    <a href="/single-player" class="btn">Play vs AI</a>
+  </article>
+
+  <article class="card">
+    <div class="card-icon">👥</div>
+    <h2>2-Player Local</h2>
+    <p>Play with a friend on the same device with private turn handoffs.</p>
+    <a href="/local-multiplayer" class="btn">Play Local</a>
+  </article>
+
+  <article class="card">
+    <div class="card-icon">🌐</div>
+    <h2>Online Multiplayer</h2>
+    <p>
+      Create or join a live room with a 6-character code and real-time sync.
+    </p>
+    <a href="/online-room" class="btn">Play Online</a>
+  </article>
+</section>
 {% endblock %}

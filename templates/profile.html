@@ -1,0 +1,28 @@
+{% extends "base.html" %} {% block title %}Profile | Rock-Paper-Scissors{%
+endblock %} {% block content %}
+<section class="page-header">
+  <h1>👤 Player Profile</h1>
+  <p>Customize your display name and check your local statistics.</p>
+</section>
+
+<section class="panel">
+  <div class="form-row">
+    <label for="profileNameInput">Display Name</label>
+    <input
+      id="profileNameInput"
+      class="input"
+      type="text"
+      placeholder="Enter your name"
+    />
+  </div>
+  <div class="btn-row">
+    <button id="saveProfileBtn" class="btn" type="button">Save Name</button>
+    <button id="clearDataBtn" class="btn btn-danger" type="button">
+      Clear Local Data
+    </button>
+  </div>
+  <div class="status-box" id="profileStatus">
+    Profile & LocalStorage stats will be wired up in Phase 5.
+  </div>
+</section>
+{% endblock %}

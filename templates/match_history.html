@@ -1,0 +1,26 @@
+{% extends "base.html" %} {% block title %}Match History | Rock-Paper-Scissors{%
+endblock %} {% block content %}
+<section class="page-header">
+  <h1>📜 Match History</h1>
+  <p>Review your completed 6-round matches.</p>
+</section>
+
+<section class="panel">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Mode</th>
+        <th>Opponent</th>
+        <th>Score</th>
+        <th>Result</th>
+      </tr>
+    </thead>
+    <tbody id="historyTableBody">
+      <tr>
+        <td colspan="5" class="empty-state">No matches recorded yet.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+{% endblock %}

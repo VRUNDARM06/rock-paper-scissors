@@ -1,0 +1,58 @@
+{% extends "base.html" %} {% block title %}Single Player | Rock-Paper-Scissors{%
+endblock %} {% block content %}
+<section class="page-header">
+  <h1>🤖 Single Player vs AI</h1>
+  <p>
+    First to complete 6 scoring rounds finishes the match. Draws do not count.
+  </p>
+</section>
+
+<section class="panel">
+  <div class="form-row">
+    <label for="aiDifficulty">AI Difficulty</label>
+    <select id="aiDifficulty" class="select">
+      <option value="easy">Easy</option>
+      <option value="medium">Medium</option>
+      <option value="hard" selected>Hard (Default)</option>
+      <option value="expert">Expert</option>
+    </select>
+  </div>
+
+  <div class="scoreboard">
+    <div class="score-box">
+      <div class="score-label" id="playerNameLabel">You</div>
+      <div class="score-value" id="playerScore">0</div>
+    </div>
+    <div class="round-badge" id="roundDisplay">Round 1 / 6</div>
+    <div class="score-box">
+      <div class="score-label">AI</div>
+      <div class="score-value" id="aiScore">0</div>
+    </div>
+  </div>
+
+  <div class="move-grid">
+    <button class="move-btn" data-move="rock" type="button">
+      <span class="move-icon">🪨</span>
+      <span>Rock</span>
+    </button>
+    <button class="move-btn" data-move="paper" type="button">
+      <span class="move-icon">📄</span>
+      <span>Paper</span>
+    </button>
+    <button class="move-btn" data-move="scissors" type="button">
+      <span class="move-icon">✂️</span>
+      <span>Scissors</span>
+    </button>
+  </div>
+
+  <div class="status-box" id="roundStatus">
+    Choose Rock, Paper, or Scissors to begin!
+  </div>
+
+  <div class="btn-row">
+    <button id="resetMatchBtn" class="btn btn-secondary" type="button">
+      New Match
+    </button>
+  </div>
+</section>
+{% endblock %}

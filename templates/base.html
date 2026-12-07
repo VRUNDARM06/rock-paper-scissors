@@ -1,11 +1,55 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{% block title %}Rock-Paper-Scissors{% endblock %}</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
   </head>
   <body>
-    <main>{% block content %}{% endblock %}</main>
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="/" class="brand">RPS Arena</a>
+        <nav class="nav-links" id="navLinks">
+          <a href="/">Home</a>
+          <a href="/single-player">Single Player</a>
+          <a href="/local-multiplayer">2-Player Local</a>
+          <a href="/online-room">Online</a>
+          <a href="/leaderboard">Leaderboard</a>
+          <a href="/match-history">History</a>
+          <a href="/profile">Profile</a>
+        </nav>
+        <div class="nav-actions">
+          <button
+            id="themeToggle"
+            class="btn-icon"
+            type="button"
+            aria-label="Toggle theme"
+          >
+            ☀️
+          </button>
+          <button
+            id="menuToggle"
+            class="btn-icon menu-btn"
+            type="button"
+            aria-label="Toggle menu"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">{% block content %}{% endblock %}</main>
+
+    <footer class="footer">
+      <p>Rock-Paper-Scissors • 6 Scoring Rounds per Match</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+    {% block scripts %}{% endblock %}
   </body>
 </html>
